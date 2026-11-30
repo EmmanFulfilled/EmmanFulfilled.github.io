@@ -21,20 +21,36 @@
   <meta property="profile:first_name" content="Emmanuel">
   <meta property="profile:last_name" content="Fulfilled">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#14336B" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0F2350" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FAFAFC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0F19" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23E3A63A'/%3E%3Ctext x='32' y='41.5' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-weight='800' font-size='26' letter-spacing='-1' fill='%23121A2B'%3EEF%3C/text%3E%3C/svg%3E">
+  <script>
+    // Mark that JavaScript is on, and apply a saved light/dark choice before the page paints
+    document.documentElement.classList.add("js");
+    try {
+      var savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "light" || savedTheme === "dark") document.documentElement.setAttribute("data-theme", savedTheme);
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&family=Figtree:wght@400..700&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <noscript>
+    <style>
+      /* Without JavaScript the project details can't open as pop-ups, so show them inline */
+      .dialog { position: static; display: block; width: auto; max-height: none; margin: 4px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
+      .dialog__inner { padding: 16px 0 0; }
+      .dialog__head, [data-dialog-open] { display: none; }
+    </style>
+  </noscript>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "url": "https://emmanfulfilled.github.io/",
-    "dateModified": "2026-11-25",
+    "dateModified": "2026-11-30",
     "mainEntity": {
       "@type": "Person",
       "@id": "https://emmanfulfilled.github.io/#person",
@@ -61,127 +77,244 @@
   </script>
 </head>
 <body>
+  <!-- Icon set, reused through <use> -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></g></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12"/><path d="M6 12h12"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+  </svg>
+
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="topbar band">
-    <a class="brand" href="#top">
-      <span class="monogram" aria-hidden="true">EF</span>
-      <span>Emmanuel Fulfilled</span>
-    </a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#cv">CV</a>
-      <a href="#contact">Contact</a>
+  <header class="topbar">
+    <nav class="pill-nav" aria-label="Main">
+      <a class="brand" href="#top">Emmanuel Fulfilled</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-pressed="false">
+          <span class="sr-only">Dark mode</span>
+          <svg class="icon icon--moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+          <svg class="icon icon--sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm" href="Emmanuel_Fulfilled_CV.pdf" download="Emmanuel_Fulfilled_CV.pdf" type="application/pdf" data-download-cv>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
+          <span><span class="nav-cv__long">Download my </span>CV</span>
+        </a>
+      </div>
     </nav>
-    <a class="btn btn--ghost btn--sm" href="https://github.com/EmmanFulfilled" target="_blank" rel="noopener">GitHub&nbsp;<span class="arr" aria-hidden="true">↗</span></a>
   </header>
 
   <main id="main">
     <!-- Hero -->
-    <section class="hero band" id="top" aria-labelledby="name">
-      <header class="hero__intro">
-        <h1 class="hero__name" id="name"><span>Emmanuel</span> <span>Fulfilled</span></h1>
-        <p class="hero__lead">Third-year Computing with Machine Learning and AI student at TU Dublin. I build full-stack and machine learning projects in Python, Java and SQL, and I like taking them all the way from raw data to a working app.</p>
-        <ul class="hero__actions">
-          <li><a class="btn btn--brass" href="#cv">Read my CV</a></li>
-          <li><a class="btn btn--ghost" href="https://github.com/EmmanFulfilled" target="_blank" rel="noopener">GitHub&nbsp;<span class="arr" aria-hidden="true">↗</span></a></li>
-          <li><a class="btn btn--ghost" href="https://www.linkedin.com/in/emmanuel-fulfilled/" target="_blank" rel="noopener">LinkedIn&nbsp;<span class="arr" aria-hidden="true">↗</span></a></li>
-        </ul>
-      </header>
-
-      <section class="now" aria-labelledby="now-title">
-        <p class="label now__title" id="now-title">Right now</p>
-        <dl>
-          <dt>Studying</dt>
-          <dd>BSc (Hons) Computing with Machine Learning and AI, third year, TU Dublin</dd>
-          <dt>Grades</dt>
-          <dd><strong>3.73 / 4.0 GPA</strong>, First Class Honours</dd>
-          <dt>Building</dt>
-          <dd>A model that predicts total value locked for 8,357 DeFi protocols</dd>
-          <dt>Working</dt>
-          <dd>Customer Assistant at Vue Cinemas and Student Ambassador at TU Dublin</dd>
-          <dt>Based in</dt>
-          <dd>Dublin, Ireland<span class="clock" data-clock></span></dd>
-        </dl>
-      </section>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <p class="hero__emblem" aria-hidden="true"><span>EF</span></p>
+      <h1 class="hero__title" id="hero-title">Hi, I’m <span class="grad-text">Emmanuel Fulfilled</span></h1>
+      <p class="hero__subtitle">Computing with Machine Learning &amp; AI Student at TU Dublin</p>
+      <p class="hero__bio">Third-year Computing with Machine Learning and AI student at TU Dublin (3.73/4.0 GPA — First Class Honours). I build full-stack and machine learning projects in Python, Java and SQL, taking them from raw data to working apps.</p>
+      <ul class="tech-pills" aria-label="Main technologies">
+        <li>Python</li>
+        <li>FastAPI</li>
+        <li>PostgreSQL</li>
+        <li>Java</li>
+        <li>scikit-learn</li>
+        <li>Docker</li>
+      </ul>
+      <div class="hero__ctas">
+        <a class="btn btn--primary" href="Emmanuel_Fulfilled_CV.pdf" download="Emmanuel_Fulfilled_CV.pdf" type="application/pdf" data-download-cv>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
+          Download my CV
+        </a>
+        <a class="btn btn--outline" href="#projects">
+          View My Work
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-down"/></svg>
+        </a>
+      </div>
+      <ul class="hero__links">
+        <li>
+          <a class="icon-link" href="https://github.com/EmmanFulfilled" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="icon-link" href="https://www.linkedin.com/in/emmanuel-fulfilled/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="icon-link" href="mailto:emman.fulfilled@gmail.com" aria-label="Email emman.fulfilled@gmail.com">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>
+          </a>
+        </li>
+      </ul>
+      <p class="hero__time"><span class="live-dot" aria-hidden="true"></span>Dublin, Ireland<span class="clock" data-clock></span></p>
     </section>
 
-    <!-- About -->
-    <section class="section about band" id="about" aria-labelledby="about-h">
-      <h2 id="about-h">About me</h2>
-      <p>I’m in third year at TU Dublin studying Computing with Machine Learning and Artificial Intelligence, and I’m currently on a 3.73/4.0 GPA (First Class Honours).</p>
-      <p>Most of my projects so far have been machine learning systems that I’ve taken from data cleaning right through to deployment. I’ve also been getting into backend work: I recently finished a URL shortener in FastAPI with PostgreSQL and Redis, tested with pytest and a GitHub Actions pipeline that runs the linting and tests.</p>
-      <p>This term I’m working with a teammate on a model that predicts total value locked for DeFi protocols, and I designed and built a cinema booking database in Oracle with PL/SQL transactions.</p>
-      <p>Outside of my course I’m a Class Rep, Peer Mentor and Student Ambassador at TU Dublin, and in 2026 I received the President’s Volunteering Award. I’ve also worked part-time at Vue Cinemas since 2024, alongside full-time study.</p>
-      <p class="about__aside">Away from all that, I’m into football, boxing and gaming.</p>
+    <!-- About and "Right now" -->
+    <section class="section" id="about" aria-labelledby="about-h">
+      <div class="about-card">
+        <div class="about-card__text">
+          <p class="eyebrow">About</p>
+          <h2 id="about-h">About me</h2>
+          <p>I’m in third year at TU Dublin studying Computing with Machine Learning and Artificial Intelligence, and I’m currently on a 3.73/4.0 GPA (First Class Honours).</p>
+          <p>Most of my projects so far have been machine learning systems that I’ve taken from data cleaning right through to deployment. I’ve also been getting into backend work: I recently finished a URL shortener in FastAPI with PostgreSQL and Redis, tested with pytest and a GitHub Actions pipeline that runs the linting and tests.</p>
+          <p>This term I’m working with a teammate on a model that predicts total value locked for DeFi protocols, and I designed and built a cinema booking database in Oracle with PL/SQL transactions.</p>
+          <p>Outside of my course I’m a Class Rep, Peer Mentor and Student Ambassador at TU Dublin, and in 2026 I received the President’s Volunteering Award. I’ve also worked part-time at Vue Cinemas since 2024, alongside full-time study.</p>
+          <p class="about__aside">Away from all that, I’m into football, boxing and gaming.</p>
+        </div>
+
+        <section class="now" aria-labelledby="now-title">
+          <h3 class="eyebrow now__title" id="now-title">Right now</h3>
+          <dl class="now__list">
+            <div class="now__item now__item--gpa">
+              <dt>Grades</dt>
+              <dd><span class="now__big">3.73<span class="now__of">/4.0</span></span><span>GPA, First Class Honours at TU Dublin</span></dd>
+            </div>
+            <div class="now__item">
+              <dt>Studying</dt>
+              <dd>BSc (Hons) Computing with Machine Learning and AI, third year</dd>
+            </div>
+            <div class="now__item">
+              <dt>Building</dt>
+              <dd>A model that predicts total value locked for 8,357 DeFi protocols</dd>
+            </div>
+            <div class="now__item">
+              <dt>Working</dt>
+              <dd>Customer Assistant at Vue Cinemas and Student Ambassador at TU Dublin</dd>
+            </div>
+            <div class="now__item">
+              <dt>Next</dt>
+              <dd>Software Engineering Intern at HMH, Dublin, from February 2027</dd>
+            </div>
+            <div class="now__item">
+              <dt>Based in</dt>
+              <dd>Dublin, Ireland</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
     </section>
 
     <!-- Projects -->
-    <section class="section projects band" id="projects" aria-labelledby="projects-h">
+    <section class="section" id="projects" aria-labelledby="projects-h">
       <header class="section__head">
-        <hgroup>
+        <div class="section__intro">
+          <p class="eyebrow">Selected work</p>
           <h2 id="projects-h">Projects</h2>
-          <p>A few things I’ve built, from group projects at TU Dublin to personal ones I’ve done in my own time.</p>
-        </hgroup>
+          <p class="section__lede">A few things I’ve built, from group projects at TU Dublin to personal ones I’ve done in my own time.</p>
+        </div>
         <a class="more" href="https://github.com/EmmanFulfilled" target="_blank" rel="noopener">More on my GitHub&nbsp;<span aria-hidden="true">↗</span></a>
       </header>
 
-      <article class="project project--featured" aria-labelledby="p-health">
-        <header class="project__col">
-          <p class="project__meta"><time datetime="2026-10">Oct 2026</time><span>Group of 4</span></p>
-          <h3 id="p-health">Healthcare Innovation Challenge</h3>
-          <p class="project__sub">Transforming Health 2026 · TU Dublin and Tallaght University Hospital</p>
-          <p>Our team designed a prototype equipment tracking system for the hospital’s Occupational Therapy department. It replaces a manual Excel process that was causing lost equipment and slow stock checks.</p>
-          <p class="stat"><strong>€4,600</strong><span>roughly what the department was losing in equipment every year</span></p>
-        </header>
-        <section class="project__col" aria-labelledby="p-health-did">
-          <h4 class="label" id="p-health-did">What I did</h4>
-          <ul class="points">
-            <li>Led design and strategy, turning the clinician’s problem into user flows (collect, return, transfer, repair, mark missing) with a PIN-based staff sign-in that suits a busy ward</li>
-            <li>Built the prototype using AI-assisted development</li>
-            <li>Pitched it to a panel from Amazon and Tallaght University Hospital, who praised the interface as clear and easy to use for non-technical clinical staff</li>
-          </ul>
-          <footer class="project__foot">
+      <div class="filters" role="group" aria-label="Filter projects by category" data-filters>
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" type="button" data-filter="ml" aria-pressed="false">ML &amp; AI</button>
+        <button class="filter" type="button" data-filter="backend" aria-pressed="false">Backend &amp; SQL</button>
+        <button class="filter" type="button" data-filter="product" aria-pressed="false">Product &amp; Systems</button>
+      </div>
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
+
+      <div class="project-grid">
+        <!-- Featured -->
+        <article class="card card--featured" data-category="product" aria-labelledby="p-health">
+          <div class="card__main">
+            <p class="card__meta"><time datetime="2026-10">Oct 2026</time><span>Team of 4</span></p>
+            <h3 class="card__title" id="p-health">Healthcare Innovation Challenge <span class="pill">Featured</span></h3>
+            <p class="card__sub">Transforming Health 2026 · TU Dublin and Tallaght University Hospital</p>
+            <p class="card__desc">Our team designed a prototype equipment tracking system for the hospital’s Occupational Therapy department. It replaces a manual Excel process that was causing lost equipment and slow stock checks.</p>
             <ul class="chips chips--plain" aria-label="Skills used">
               <li>User flows</li>
               <li>Prototyping</li>
               <li>AI-assisted development</li>
               <li>Pitching</li>
             </ul>
-          </footer>
-        </section>
-      </article>
+          </div>
+          <div class="card__side">
+            <p class="stat"><strong>€4,600</strong><span>roughly what the department was losing in equipment every year</span></p>
+            <div class="card__actions">
+              <button class="btn btn--outline btn--sm" type="button" data-dialog-open="d-health" aria-haspopup="dialog">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+                Details<span class="sr-only">: Healthcare Innovation Challenge</span>
+              </button>
+            </div>
+          </div>
+          <dialog class="dialog" id="d-health" aria-labelledby="d-health-title">
+            <div class="dialog__inner">
+              <header class="dialog__head">
+                <div>
+                  <p class="card__meta"><time datetime="2026-10">Oct 2026</time><span>Team of 4</span></p>
+                  <h3 class="dialog__title" id="d-health-title">Healthcare Innovation Challenge</h3>
+                </div>
+                <form method="dialog">
+                  <button class="icon-btn dialog__close" type="submit" aria-label="Close">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+                  </button>
+                </form>
+              </header>
+              <p>Transforming Health 2026, run by TU Dublin and Tallaght University Hospital. Our prototype replaces a manual Excel process linked to roughly €4,600 of lost equipment a year in the Occupational Therapy department.</p>
+              <p class="label">What I did</p>
+              <ul class="points">
+                <li>Led design and strategy, turning the clinician’s problem into user flows (collect, return, transfer, repair, mark missing) with a PIN-based staff sign-in that suits a busy ward</li>
+                <li>Built the prototype using AI-assisted development</li>
+                <li>Pitched it to a panel from Amazon and Tallaght University Hospital, who praised the interface as clear and easy to use for non-technical clinical staff</li>
+              </ul>
+            </div>
+          </dialog>
+        </article>
 
-      <article class="project" aria-labelledby="p-defi">
-        <p class="project__meta"><span><time datetime="2026-09">Sep 2026</time> – Present</span><span>Group project, TU Dublin, team of 2</span></p>
-        <h3 id="p-defi">DeFi TVL Prediction System <span class="pill">In progress</span></h3>
-        <p>A machine learning model to predict total value locked (TVL) for 8,357 DeFi protocols, using data from the DefiLlama API.</p>
-        <ul class="points">
-          <li>Data preparation so far: cleaning, exploratory analysis and PCA</li>
-          <li>Cross-validated feature selection</li>
-          <li>Grouped train/test splits to avoid data leakage</li>
-        </ul>
-        <footer class="project__foot">
+        <article class="card" data-category="ml" aria-labelledby="p-defi">
+          <p class="card__meta"><span><time datetime="2026-09">Sep 2026</time> – Present</span><span>Group project · team of 2</span></p>
+          <h3 class="card__title" id="p-defi">DeFi TVL Prediction System <span class="pill">In progress</span></h3>
+          <p class="card__desc">A machine learning model to predict total value locked (TVL) for 8,357 DeFi protocols, using data from the DefiLlama API.</p>
           <ul class="chips" aria-label="Built with">
             <li>Python</li>
             <li>pandas</li>
             <li>scikit-learn</li>
           </ul>
-        </footer>
-      </article>
+          <div class="card__actions">
+            <button class="btn btn--outline btn--sm" type="button" data-dialog-open="d-defi" aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+              Details<span class="sr-only">: DeFi TVL Prediction System</span>
+            </button>
+          </div>
+          <dialog class="dialog" id="d-defi" aria-labelledby="d-defi-title">
+            <div class="dialog__inner">
+              <header class="dialog__head">
+                <div>
+                  <p class="card__meta"><span><time datetime="2026-09">Sep 2026</time> – Present</span><span>Group project, TU Dublin, team of 2</span></p>
+                  <h3 class="dialog__title" id="d-defi-title">DeFi TVL Prediction System</h3>
+                </div>
+                <form method="dialog">
+                  <button class="icon-btn dialog__close" type="submit" aria-label="Close">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+                  </button>
+                </form>
+              </header>
+              <p>A machine learning model to predict total value locked (TVL) for 8,357 DeFi protocols, using data from the DefiLlama API.</p>
+              <p class="label">So far</p>
+              <ul class="points">
+                <li>Data preparation so far: cleaning, exploratory analysis and PCA</li>
+                <li>Cross-validated feature selection</li>
+                <li>Grouped train/test splits to avoid data leakage</li>
+              </ul>
+            </div>
+          </dialog>
+        </article>
 
-      <article class="project" aria-labelledby="p-url">
-        <p class="project__meta"><span><time datetime="2026-09">Sep</time> – <time datetime="2026-11">Nov 2026</time></span><span>Personal project</span></p>
-        <h3 id="p-url">URL Shortener</h3>
-        <p>A REST API for short links with custom aliases, plus a small frontend for click analytics.</p>
-        <ul class="points">
-          <li>JWT authentication with refresh token rotation, and async click analytics</li>
-          <li>Redis for caching and rate limiting, PostgreSQL for storage, with Alembic migrations</li>
-          <li>Tested with pytest, containerised with Docker Compose, and a GitHub Actions CI pipeline for linting and tests</li>
-          <li>Vanilla JavaScript frontend with Chart.js to visualise the click data</li>
-        </ul>
-        <footer class="project__foot">
+        <article class="card" data-category="backend" aria-labelledby="p-url">
+          <p class="card__meta"><span><time datetime="2026-09">Sep</time> – <time datetime="2026-11">Nov 2026</time></span><span>Personal project</span></p>
+          <h3 class="card__title" id="p-url">URL Shortener</h3>
+          <p class="card__desc">A REST API for short links with custom aliases, plus a small frontend for click analytics.</p>
           <ul class="chips" aria-label="Built with">
             <li>Python</li>
             <li>FastAPI</li>
@@ -191,79 +324,212 @@
             <li>pytest</li>
             <li>JavaScript</li>
           </ul>
-        </footer>
-      </article>
+          <div class="card__actions">
+            <button class="btn btn--outline btn--sm" type="button" data-dialog-open="d-url" aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+              Details<span class="sr-only">: URL Shortener</span>
+            </button>
+          </div>
+          <dialog class="dialog" id="d-url" aria-labelledby="d-url-title">
+            <div class="dialog__inner">
+              <header class="dialog__head">
+                <div>
+                  <p class="card__meta"><span><time datetime="2026-09">Sep</time> – <time datetime="2026-11">Nov 2026</time></span><span>Personal project</span></p>
+                  <h3 class="dialog__title" id="d-url-title">URL Shortener</h3>
+                </div>
+                <form method="dialog">
+                  <button class="icon-btn dialog__close" type="submit" aria-label="Close">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+                  </button>
+                </form>
+              </header>
+              <p>A REST API for short links with custom aliases, plus a small frontend for click analytics.</p>
+              <p class="label">Highlights</p>
+              <ul class="points">
+                <li>JWT authentication with refresh token rotation, and async click analytics</li>
+                <li>Redis for caching and rate limiting, PostgreSQL for storage, with Alembic migrations</li>
+                <li>Tested with pytest, containerised with Docker Compose, and a GitHub Actions CI pipeline for linting and tests</li>
+                <li>Vanilla JavaScript frontend with Chart.js to visualise the click data</li>
+              </ul>
+            </div>
+          </dialog>
+        </article>
 
-      <article class="project" aria-labelledby="p-cinema">
-        <p class="project__meta"><time datetime="2026-10">Oct 2026</time><span>Individual project, TU Dublin</span></p>
-        <h3 id="p-cinema">Cinema Booking Database</h3>
-        <p>A 10-table cinema booking database in Oracle, designed from ER diagrams to third normal form.</p>
-        <ul class="points">
-          <li>Constraints that keep the booking data valid, and JOIN queries across the schema</li>
-          <li>PL/SQL transactions that commit a valid booking and roll back when the seat is already taken</li>
-        </ul>
-        <footer class="project__foot">
+        <article class="card" data-category="backend" aria-labelledby="p-cinema">
+          <p class="card__meta"><time datetime="2026-10">Oct 2026</time><span>Individual project, TU Dublin</span></p>
+          <h3 class="card__title" id="p-cinema">Cinema Booking Database</h3>
+          <p class="card__desc">A 10-table cinema booking database in Oracle, designed from ER diagrams to third normal form.</p>
           <ul class="chips" aria-label="Built with">
             <li>Oracle SQL</li>
             <li>PL/SQL</li>
             <li>ER modelling</li>
           </ul>
-        </footer>
-      </article>
+          <div class="card__actions">
+            <button class="btn btn--outline btn--sm" type="button" data-dialog-open="d-cinema" aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+              Details<span class="sr-only">: Cinema Booking Database</span>
+            </button>
+          </div>
+          <dialog class="dialog" id="d-cinema" aria-labelledby="d-cinema-title">
+            <div class="dialog__inner">
+              <header class="dialog__head">
+                <div>
+                  <p class="card__meta"><time datetime="2026-10">Oct 2026</time><span>Individual project, TU Dublin</span></p>
+                  <h3 class="dialog__title" id="d-cinema-title">Cinema Booking Database</h3>
+                </div>
+                <form method="dialog">
+                  <button class="icon-btn dialog__close" type="submit" aria-label="Close">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+                  </button>
+                </form>
+              </header>
+              <p>A 10-table cinema booking database in Oracle, designed from ER diagrams to third normal form.</p>
+              <p class="label">Highlights</p>
+              <ul class="points">
+                <li>Constraints that keep the booking data valid, and JOIN queries across the schema</li>
+                <li>PL/SQL transactions that commit a valid booking and roll back when the seat is already taken</li>
+              </ul>
+            </div>
+          </dialog>
+        </article>
 
-      <article class="project" aria-labelledby="p-heart">
-        <p class="project__meta"><span><time datetime="2026-02">Feb</time> – <time datetime="2026-05">May 2026</time></span><span>Group project, TU Dublin</span></p>
-        <h3 id="p-heart">Heart Disease Prediction System</h3>
-        <p>A clinical machine learning system comparing XGBoost, Random Forest and Logistic Regression on a combined dataset of 918 patient records.</p>
-        <ul class="points">
-          <li>Handled the full pipeline: data cleaning, preprocessing, training, evaluation and deployment through a Flask web app</li>
-          <li>Random Forest performed best, at 85.3% accuracy</li>
-          <li>Presented the live demo and results to faculty and peers</li>
-        </ul>
-        <footer class="project__foot">
+        <article class="card" data-category="ml" aria-labelledby="p-heart">
+          <p class="card__meta"><span><time datetime="2026-02">Feb</time> – <time datetime="2026-05">May 2026</time></span><span>Group project, TU Dublin</span></p>
+          <h3 class="card__title" id="p-heart">Heart Disease Prediction System</h3>
+          <p class="card__desc">A clinical machine learning system comparing XGBoost, Random Forest and Logistic Regression on a combined dataset of 918 patient records.</p>
           <ul class="chips" aria-label="Built with">
             <li>Python</li>
             <li>scikit-learn</li>
             <li>XGBoost</li>
             <li>Flask</li>
           </ul>
-          <a class="more" href="https://github.com/Illiason/heart_disease_predictor" target="_blank" rel="noopener">View the code on GitHub&nbsp;<span aria-hidden="true">↗</span></a>
-        </footer>
-      </article>
+          <div class="card__actions">
+            <button class="btn btn--outline btn--sm" type="button" data-dialog-open="d-heart" aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+              Details<span class="sr-only">: Heart Disease Prediction System</span>
+            </button>
+            <a class="more" href="https://github.com/Illiason/heart_disease_predictor" target="_blank" rel="noopener">View the code on GitHub&nbsp;<span aria-hidden="true">↗</span></a>
+          </div>
+          <dialog class="dialog" id="d-heart" aria-labelledby="d-heart-title">
+            <div class="dialog__inner">
+              <header class="dialog__head">
+                <div>
+                  <p class="card__meta"><span><time datetime="2026-02">Feb</time> – <time datetime="2026-05">May 2026</time></span><span>Group project, TU Dublin</span></p>
+                  <h3 class="dialog__title" id="d-heart-title">Heart Disease Prediction System</h3>
+                </div>
+                <form method="dialog">
+                  <button class="icon-btn dialog__close" type="submit" aria-label="Close">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+                  </button>
+                </form>
+              </header>
+              <p>A clinical machine learning system comparing XGBoost, Random Forest and Logistic Regression on a combined dataset of 918 patient records.</p>
+              <p class="label">Highlights</p>
+              <ul class="points">
+                <li>Handled the full pipeline: data cleaning, preprocessing, training, evaluation and deployment through a Flask web app</li>
+                <li>Random Forest performed best, at 85.3% accuracy</li>
+                <li>Presented the live demo and results to faculty and peers</li>
+              </ul>
+              <p><a class="more" href="https://github.com/Illiason/heart_disease_predictor" target="_blank" rel="noopener">View the code on GitHub&nbsp;<span aria-hidden="true">↗</span></a></p>
+            </div>
+          </dialog>
+        </article>
+      </div>
 
-      <section class="cv-block earlier" aria-labelledby="earlier-h">
-        <h3 class="cv-block__title" id="earlier-h">Earlier projects</h3>
-        <ol class="entries">
-          <li class="entry">
-            <p class="entry__when"><time datetime="2025-11">Nov</time> – <time datetime="2025-12">Dec 2025</time></p>
-            <h4>Insurance Cost Prediction</h4>
-            <p class="entry__org">Group project, TU Dublin</p>
-            <p>A scikit-learn model that predicts medical insurance charges. We did the EDA, preprocessing, feature engineering and model comparison (MAE and RMSE), then deployed the trained model through a Tkinter GUI, with a focus on explainability and the ethics of AI in healthcare.</p>
+      <section class="earlier" aria-labelledby="earlier-h" data-earlier>
+        <h3 class="earlier__title" id="earlier-h">Earlier projects</h3>
+        <div class="earlier__list">
+          <article class="card card--compact" data-category="ml" aria-labelledby="p-ins">
+            <p class="card__meta"><span><time datetime="2025-11">Nov</time> – <time datetime="2025-12">Dec 2025</time></span><span>Group project, TU Dublin</span></p>
+            <h4 class="card__title" id="p-ins">Insurance Cost Prediction</h4>
+            <p class="card__desc">A scikit-learn model that predicts medical insurance charges, deployed through a Tkinter GUI.</p>
             <ul class="chips" aria-label="Built with">
               <li>Python</li>
               <li>scikit-learn</li>
               <li>Tkinter</li>
             </ul>
-          </li>
-          <li class="entry">
-            <p class="entry__when"><time datetime="2025-07">Jul 2025</time></p>
-            <h4>Inventory and Sales Management System</h4>
-            <p class="entry__org">Personal project</p>
-            <p>A console point-of-sale app in Java with product and inventory management, a shopping cart and sales reports, built with object-oriented inheritance and Java serialisation for storage.</p>
+            <div class="card__actions">
+              <button class="btn btn--outline btn--sm" type="button" data-dialog-open="d-ins" aria-haspopup="dialog">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+                Details<span class="sr-only">: Insurance Cost Prediction</span>
+              </button>
+            </div>
+            <dialog class="dialog" id="d-ins" aria-labelledby="d-ins-title">
+              <div class="dialog__inner">
+                <header class="dialog__head">
+                  <div>
+                    <p class="card__meta"><span><time datetime="2025-11">Nov</time> – <time datetime="2025-12">Dec 2025</time></span><span>Group project, TU Dublin</span></p>
+                    <h4 class="dialog__title" id="d-ins-title">Insurance Cost Prediction</h4>
+                  </div>
+                  <form method="dialog">
+                    <button class="icon-btn dialog__close" type="submit" aria-label="Close">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+                    </button>
+                  </form>
+                </header>
+                <p>A machine learning model that predicts medical insurance charges, built with scikit-learn.</p>
+                <p class="label">Highlights</p>
+                <ul class="points">
+                  <li>EDA, preprocessing, feature engineering and model comparison</li>
+                  <li>Evaluated with MAE and RMSE, then deployed the trained model through a Tkinter GUI</li>
+                  <li>Focused on explainability and the ethics of AI in healthcare</li>
+                </ul>
+              </div>
+            </dialog>
+          </article>
+
+          <article class="card card--compact" data-category="product" aria-labelledby="p-java">
+            <p class="card__meta"><time datetime="2025-07">Jul 2025</time><span>Personal project</span></p>
+            <h4 class="card__title" id="p-java">Inventory and Sales Management System</h4>
+            <p class="card__desc">A console point-of-sale app in Java with inventory, a shopping cart and sales reports.</p>
             <ul class="chips" aria-label="Built with">
               <li>Java</li>
               <li>OOP</li>
             </ul>
-          </li>
-        </ol>
+            <div class="card__actions">
+              <button class="btn btn--outline btn--sm" type="button" data-dialog-open="d-java" aria-haspopup="dialog">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+                Details<span class="sr-only">: Inventory and Sales Management System</span>
+              </button>
+            </div>
+            <dialog class="dialog" id="d-java" aria-labelledby="d-java-title">
+              <div class="dialog__inner">
+                <header class="dialog__head">
+                  <div>
+                    <p class="card__meta"><time datetime="2025-07">Jul 2025</time><span>Personal project</span></p>
+                    <h4 class="dialog__title" id="d-java-title">Inventory and Sales Management System</h4>
+                  </div>
+                  <form method="dialog">
+                    <button class="icon-btn dialog__close" type="submit" aria-label="Close">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+                    </button>
+                  </form>
+                </header>
+                <p>A console-based retail management system in Java that simulates a point-of-sale app.</p>
+                <p class="label">Highlights</p>
+                <ul class="points">
+                  <li>Product and inventory management, a shopping cart and sales reporting</li>
+                  <li>Object-oriented design with inheritance</li>
+                  <li>Java serialisation for persistent storage</li>
+                </ul>
+              </div>
+            </dialog>
+          </article>
+        </div>
       </section>
     </section>
 
     <!-- CV -->
-    <section class="section band" id="cv" aria-labelledby="cv-h">
+    <section class="section" id="cv" aria-labelledby="cv-h">
       <header class="section__head">
-        <h2 id="cv-h">CV</h2>
-        <p class="section__note">Last updated <time datetime="2026-11">November 2026</time></p>
+        <div class="section__intro">
+          <p class="eyebrow">Last updated <time datetime="2026-11">November 2026</time></p>
+          <h2 id="cv-h">CV</h2>
+        </div>
+        <a class="btn btn--primary" href="Emmanuel_Fulfilled_CV.pdf" download="Emmanuel_Fulfilled_CV.pdf" type="application/pdf" data-download-cv>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
+          Download PDF CV
+        </a>
       </header>
 
       <article class="sheet">
@@ -306,6 +572,12 @@
         <section class="cv-block" aria-labelledby="cv-work">
           <h3 class="cv-block__title" id="cv-work">Experience</h3>
           <ol class="entries">
+            <li class="entry">
+              <p class="entry__when"><time datetime="2027-02">Feb 2027</time> – <time datetime="2027-07">Jul 2027</time></p>
+              <h4>Software Engineering Intern <span class="pill">Incoming</span></h4>
+              <p class="entry__org">HMH (Houghton Mifflin Harcourt), Dublin</p>
+              <p>Six-month hybrid software engineering placement.</p>
+            </li>
             <li class="entry">
               <p class="entry__when"><time datetime="2026-08">Aug 2026</time> – Present</p>
               <h4>Student Ambassador</h4>
@@ -423,31 +695,34 @@
     </section>
 
     <!-- Contact -->
-    <section class="contact band" id="contact" aria-labelledby="contact-h">
-      <header class="contact__text">
-        <h2 id="contact-h">Get in touch</h2>
-        <p>If you want to talk about one of my projects, or anything else on this page, send me an email or a message on LinkedIn.</p>
-      </header>
-      <ul class="contact__list">
-        <li>
-          <span class="label">Email</span>
-          <a class="v" id="email" href="mailto:emman.fulfilled@gmail.com">emman.fulfilled@gmail.com</a>
-          <button class="btn btn--ghost btn--sm" type="button" id="copy-email" aria-describedby="email">Copy</button>
-        </li>
-        <li>
-          <span class="label">LinkedIn</span>
-          <a class="v v--wide" href="https://www.linkedin.com/in/emmanuel-fulfilled/" target="_blank" rel="noopener">linkedin.com/in/emmanuel-fulfilled&nbsp;<span class="arr" aria-hidden="true">↗</span></a>
-        </li>
-        <li>
-          <span class="label">GitHub</span>
-          <a class="v v--wide" href="https://github.com/EmmanFulfilled" target="_blank" rel="noopener">github.com/EmmanFulfilled&nbsp;<span class="arr" aria-hidden="true">↗</span></a>
-        </li>
-      </ul>
-      <p class="sr-only" id="copy-status" aria-live="polite"></p>
+    <section class="section" id="contact" aria-labelledby="contact-h">
+      <div class="contact-card">
+        <div class="contact__text">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-h">Get in touch</h2>
+          <p>If you want to talk about one of my projects, or anything else on this page, send me an email or a message on LinkedIn.</p>
+        </div>
+        <ul class="contact__list">
+          <li>
+            <span class="label">Email</span>
+            <a class="v" id="email" href="mailto:emman.fulfilled@gmail.com">emman.fulfilled@gmail.com</a>
+            <button class="btn btn--outline btn--sm" type="button" id="copy-email" aria-describedby="email">Copy</button>
+          </li>
+          <li>
+            <span class="label">LinkedIn</span>
+            <a class="v v--wide" href="https://www.linkedin.com/in/emmanuel-fulfilled/" target="_blank" rel="noopener">linkedin.com/in/emmanuel-fulfilled&nbsp;<span aria-hidden="true">↗</span></a>
+          </li>
+          <li>
+            <span class="label">GitHub</span>
+            <a class="v v--wide" href="https://github.com/EmmanFulfilled" target="_blank" rel="noopener">github.com/EmmanFulfilled&nbsp;<span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+        <p class="sr-only" id="copy-status" aria-live="polite"></p>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer band">
+  <footer class="site-footer">
     <p>© 2026 Emmanuel Fulfilled · Dublin, Ireland</p>
     <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </footer>
